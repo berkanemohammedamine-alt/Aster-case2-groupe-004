@@ -271,3 +271,37 @@ L'analyse statistique descriptive et la visualisation graphique ont facilité la
 Les résultats rapportés montrent un pourcentage moyen de surface marquée plus faible dans le groupe traité que dans le groupe positif non traité.
 
 Enfin, l'organisation des fichiers et l'application des principes FAIR contribuent à améliorer la traçabilité, l'accessibilité, l'interopérabilité et la réutilisation des données scientifiques.
+
+
+## Compte rendu — IHC / Immunofluorescence (IF) et viabilité cellulaire (`VIAB_BEFORE`)
+
+Synthèse de la quantification d'intensité en immunofluorescence (**IF**) et de la viabilité cellulaire avant traitement (**`VIAB_BEFORE`**) à partir des exports Fiji/ImageJ (`if_fiji_export.csv`, `viab_before_summary_annotated.csv`, `viab_before_green_table (1).csv`, `viab_before_red_table (1).csv`).
+
+> **Points de vigilance / contrôle qualité**
+> - Les exports `if_fiji_export.csv` et `if_fiji_export (1).csv` sont identiques.
+> - Sur l'export IF, le canal **bleu** présente les mêmes valeurs (`Mean = 25.986`, `Max = 254`, `%Area = 76.518`) pour `IF_NEG_01.tif`, `IF_POS_01.tif` et `IF_TRT_01.tif` : à vérifier avant rendu final (composite identique ou contre-coloration non recalculée séparément).
+> - Les tableaux `viab_before_green_table (1).csv` (n = 52) et `viab_before_red_table (1).csv` (n = 5) correspondent au filtre `200-Infinity` (identique à `500-Infinity` sur ce jeu).
+
+### 1. Immunofluorescence (IF) — Aire analysée : 1 482 752 px²
+
+| Échantillon | Canal | Aire (px²) | Mean | Min | Max | %Area |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `IF_NEG_01.tif` | red | 1 482 752 | 1.578 | 0 | 6 | 78.113 |
+| `IF_POS_01.tif` | red | 1 482 752 | 64.045 | 0 | 255 | 98.686 |
+| `IF_TRT_01.tif` | red | 1 482 752 | 28.813 | 0 | 115 | 97.746 |
+| `IF_NEG_01.tif` | blue | 1 482 752 | 25.986 | 0 | 254 | 76.518 |
+| `IF_POS_01.tif` | blue | 1 482 752 | 25.986 | 0 | 254 | 76.518 |
+| `IF_TRT_01.tif` | blue | 1 482 752 | 25.986 | 0 | 254 | 76.518 |
+
+- **Ratios canal `red` (`Mean`)** : `TRT / POS` ≈ **44.99 %**, `TRT / NEG` ≈ **18.26×**, `POS / NEG` ≈ **40.59×**.
+
+### 2. Viabilité cellulaire (`VIAB_BEFORE`)
+
+| Filtre (`Size_px2`) | Vert (`Count`) | Rouge (`Count`) | Viabilité (comptage) | Aire verte (px²) | Aire rouge (px²) | Viabilité (aire) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0-Infinity` | 123 | 10 | **92.48 %** | 153 416 | 4 535 | 97.13 % |
+| `100-Infinity` | 55 | 5 | **91.67 %** | 152 659 | 4 524 | 97.12 % |
+| `200-Infinity` | 52 | 5 | **91.23 %** | 152 189 | 4 524 | 97.11 % |
+| `500-Infinity` | 52 | 5 | **91.23 %** | 152 189 | 4 524 | 97.11 % |
+
+- **Répartition (`200-Infinity`)** : `Mean` vert = `142.908` (`%Area = 19.738`), `Mean` rouge = `146.526` (`%Area = 0.587`).
