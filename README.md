@@ -94,3 +94,180 @@ Ne conclure que ce que les mesures permettent. -->
 - Un seul champ IF par condition et deux champs de viabilité : aucune statistique n'est possible.
 - Aucune calibration physique (surfaces en pixels²).
 - *(à compléter par le groupe)*
+
+
+Gestion des données et analyse immunohistochimique (IHC) avec Python
+
+
+
+1. Introduction
+
+Dans le cadre du projet ASTER – CASE 2, cette partie porte sur la gestion, le contrôle de la qualité et l'analyse des données immunohistochimiques (IHC) à l'aide du langage Python.
+
+L'objectif est d'organiser les données expérimentales, de vérifier leur qualité, de réaliser une analyse statistique descriptive et de présenter les résultats sous forme graphique.
+
+Le traitement des données a été effectué à l'aide des bibliothèques Python suivantes :
+
+- Pandas : manipulation, organisation et analyse des tableaux de données.
+- NumPy : opérations numériques et traitement des données.
+- Matplotlib : création des représentations graphiques.
+
+2. Préparation et organisation des données
+
+Les données immunohistochimiques comprennent neuf images réparties en trois groupes expérimentaux :
+
+- Negative : groupe témoin négatif.
+- Positive untreated : groupe positif non traité.
+- Treated : groupe traité.
+
+Les mesures ont été organisées dans un tableau structuré afin de faciliter leur traitement et leur analyse avec Python.
+
+Les principales variables étudiées sont :
+
+- Image : identifiant de l'image analysée.
+- Condition : groupe expérimental.
+- Colour : catégorie de couleur utilisée pour l'analyse.
+- Area : surface analysée.
+- Mean : intensité moyenne du signal.
+- Min : valeur minimale.
+- Max : valeur maximale.
+- Percent_Area : pourcentage de surface marquée.
+
+Les données initiales ont été enregistrées dans le fichier "measurements_raw.csv", qui constitue la version originale des mesures expérimentales.
+
+3. Contrôle de la qualité des données (Data Quality Control)
+
+Avant de commencer l'analyse, un contrôle de qualité a été réalisé avec Python afin d'évaluer la cohérence et la fiabilité des données.
+
+Les vérifications effectuées comprennent :
+
+- Le nombre total de lignes et de colonnes.
+- La recherche des valeurs manquantes.
+- L'identification des lignes dupliquées.
+- La vérification des valeurs numériques négatives.
+
+Les résultats du contrôle sont présentés ci-dessous :
+
+Paramètre| Résultat
+Nombre de lignes avant nettoyage| 9
+Nombre de lignes après nettoyage| 9
+Nombre de lignes supprimées| 0
+Valeurs manquantes| 0
+Lignes dupliquées| 0
+
+Aucune ligne n'a été supprimée lors du nettoyage, car aucune valeur manquante ni aucun doublon n'ont été détectés.
+
+4. Nettoyage des données
+
+Une étape de nettoyage a été réalisée à l'aide de Pandas afin de préparer les données pour l'analyse statistique.
+
+Les opérations effectuées sont :
+
+- La suppression des lignes dupliquées.
+- La suppression des observations contenant des valeurs manquantes.
+- La conservation des mesures valides.
+
+Après le nettoyage, les données ont été enregistrées dans un nouveau fichier nommé "measurements_clean.csv".
+
+La conservation séparée des données brutes et nettoyées permet d'assurer la traçabilité des traitements réalisés.
+
+5. Analyse statistique descriptive des données IHC
+
+Une analyse statistique descriptive a été effectuée afin de comparer les trois groupes expérimentaux.
+
+Le paramètre principal étudié est le pourcentage de surface marquée ("Percent_Area").
+
+Pour chaque groupe, les indicateurs statistiques suivants ont été calculés :
+
+- Le nombre de mesures.
+- La moyenne.
+- L'écart-type.
+- La valeur minimale.
+- La valeur maximale.
+
+Les résultats sont enregistrés dans le fichier "ihc_summary.csv".
+
+Les moyennes rapportées sont les suivantes :
+
+Groupe expérimental| Percent_Area moyen
+Negative| 0,0013 %
+Positive untreated| 55,37 %
+Treated| 30,44 %
+
+Le groupe positif non traité présente le pourcentage moyen de surface marquée le plus élevé.
+
+Le groupe traité présente une diminution du pourcentage de surface marquée par rapport au groupe positif non traité. Cette différence suggère une réduction du marquage immunohistochimique après traitement.
+
+Le groupe négatif présente une valeur très faible, correspondant à un faible niveau de marquage.
+
+6. Visualisation graphique des résultats
+
+Une représentation graphique a été réalisée à l'aide de la bibliothèque Matplotlib.
+
+Un graphique en barres permet de comparer les moyennes du pourcentage de surface marquée entre les trois groupes expérimentaux.
+
+Cette visualisation facilite l'interprétation des résultats et permet d'observer :
+
+- Le faible niveau de marquage du groupe négatif.
+- Le niveau élevé de marquage du groupe positif non traité.
+- La diminution du marquage dans le groupe traité.
+
+Le graphique est enregistré sous le nom "ihc_graph.png".
+
+Figure 1 : Comparaison du pourcentage moyen de surface marquée par immunohistochimie entre les trois groupes expérimentaux.
+
+7. Comparaison et conservation des données
+
+Les fichiers de données ont été organisés afin de conserver les différentes étapes du traitement.
+
+Le fichier "measurements_raw.csv" contient les données initiales, tandis que "measurements_clean.csv" contient les données après contrôle et nettoyage.
+
+Le fichier "comparison_all.csv" permet de regrouper les données comparatives disponibles dans le projet.
+
+Cette organisation facilite la vérification des résultats, la comparaison des données et la reproductibilité du traitement.
+
+8. Organisation des fichiers et reproductibilité
+
+Les fichiers générés au cours de l'analyse sont regroupés dans un dossier nommé "ASTER_results".
+
+Fichier| Description
+"measurements_raw.csv"| Données expérimentales initiales
+"measurements_clean.csv"| Données après nettoyage
+"comparison_all.csv"| Tableau comparatif des données
+"ihc_summary.csv"| Résumé statistique des mesures IHC
+"ihc_graph.png"| Graphique comparatif des groupes
+"ASTER_CASE2_Membre3.ipynb"| Notebook Python contenant le code et les analyses
+
+Le notebook Python permet de conserver les différentes étapes du travail, depuis l'importation des données jusqu'à l'analyse statistique et la génération du graphique.
+
+9. Application des principes FAIR
+
+La gestion des données suit les quatre principes FAIR :
+
+Findable (Faciles à trouver)
+
+Les fichiers sont organisés dans un dossier spécifique et possèdent des noms explicites permettant leur identification.
+
+Accessible (Accessibles)
+
+Les données sont conservées dans des formats numériques consultables à l'aide de logiciels compatibles, notamment Python et Excel.
+
+Interoperable (Interopérables)
+
+Le format CSV facilite l'échange et l'exploitation des données dans différents environnements logiciels.
+
+Reusable (Réutilisables)
+
+La conservation des données brutes, des données nettoyées, des résultats statistiques et du code Python permet de faciliter la vérification et la réutilisation des analyses.
+
+10. Conclusion
+
+Ce travail a permis de mettre en place une démarche structurée de gestion et d'analyse des données immunohistochimiques à l'aide de Python.
+
+Le contrôle de qualité et le nettoyage ont permis de vérifier l'état des données expérimentales avant leur exploitation.
+
+L'analyse statistique descriptive et la visualisation graphique ont facilité la comparaison des trois groupes expérimentaux.
+
+Les résultats rapportés montrent un pourcentage moyen de surface marquée plus faible dans le groupe traité que dans le groupe positif non traité.
+
+Enfin, l'organisation des fichiers et l'application des principes FAIR contribuent à améliorer la traçabilité, l'accessibilité, l'interopérabilité et la réutilisation des données scientifiques.
