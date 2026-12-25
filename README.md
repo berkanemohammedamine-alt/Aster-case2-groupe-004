@@ -9,7 +9,7 @@
 | Membre | Rôle | Contributions |
 |---|---|---|
 | *berkanemohammedamine-alt* | Fiji IHC | 9 mesures `dab_area_pct`, test méthodologique, macro, section IHC, rédaction du README |
-| *pseudo_2* | Fiji IF et viabilité | 3 mesures `mean_red`, 4 comptages, tableaux de comptage, sections IF et viabilité |
+| *linamoulaoui* | Fiji IF et viabilité | 3 mesures `mean_red`, 4 comptages, tableaux de comptage, sections IF et viabilité |
 | *pseudo_3* | Données et Python | Contrôle qualité, `measurements_clean.csv`, `comparison_all.csv`, `ihc_summary.csv`, graphique IHC, section qualité et FAIR |
 | *pseudo_4* | Git et synthèse | Dépôt, historique, `viability_summary.csv`, graphique de viabilité, tableau IF, assemblage du README |
  
